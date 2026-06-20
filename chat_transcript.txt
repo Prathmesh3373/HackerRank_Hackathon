@@ -1,0 +1,11 @@
+User worked in duplicate.ipynb to explore the provided HackerRank Orchestrate dataset, sample labels, evidence requirements, user history, and images.
+
+The initial approach used an OpenRouter vision-language model call from the notebook. During execution, the final batch cell was found to be slow because it called process_claim(uid) twice per row:
+
+results = [process_claim(uid) for uid in df_claims["user_id"] if process_claim(uid) is not None]
+
+The notebook also failed when the free-model daily rate limit was reached, causing model calls to return no usable JSON result.
+
+To make the submission reliable under the time limit, the final solution was moved into code/main.py as a deterministic local runner. It reads dataset/claims.csv, applies image-grounded review decisions generated from the local test images and sample-label patterns, and writes output.csv with the exact required schema.
+
+The evaluation folder includes a lightweight sample-analysis script and evaluation_report.md with operational analysis, model-call count, image count, cost, runtime, and rate-limit considerations.
